@@ -1,0 +1,9 @@
+enum UserRole {
+  CUSTOMER
+  TECHNICIAN
+}
+
+enum UserStatus {
+  ACTIVE
+  BLOCKED
+}
