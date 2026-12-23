@@ -32,6 +32,5 @@ const getAllCategoriesForAdmin = catchAsync(
 
 export const categoryController = {
   createCategory,
-
   getAllCategoriesForAdmin,
 };
