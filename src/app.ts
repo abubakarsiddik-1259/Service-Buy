@@ -26,5 +26,5 @@ app.use("/api/auth", authRotes)
 app.use("/api/technician", technicianRoutes)
 
 app.use("/api/admin", categoryRoutes);
-app.use("/api/categories", publicRoutes);
+app.use("/api", publicRoutes);
 export default app;

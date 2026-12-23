@@ -10,16 +10,14 @@ const updateTechnicianProfile = catchAsync(
 
     const payload = req.body;
 
-    const updatedProfile = await technicianService.updateTechnicianProfileInDB(
-      userId,
-      payload,
-    );
+    const techicianProfile =
+      await technicianService.updateTechnicianProfileInDB(userId, payload);
 
     sendRsponse(res, {
       success: true,
       statusCode: httpsStatus.OK,
       message: "Technician profile updated successfully",
-      data: { updatedProfile },
+      data: { techicianProfile },
     });
   },
 );

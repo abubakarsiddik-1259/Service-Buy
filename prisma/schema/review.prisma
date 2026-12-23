@@ -1,0 +1,14 @@
+model Review {
+  id           String   @id @default(uuid())
+  customerId   String
+  technicianId String
+
+  rating       Int
+  comment      String?
+
+  customer     User               @relation(fields: [customerId], references: [id])
+  technician   TechnicianProfile @relation(fields: [technicianId], references: [id])
+
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}

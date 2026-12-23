@@ -1,15 +1,17 @@
 model User {
-  id       String     @id @default(uuid())
-  name     String
-  email    String     @unique
-  password String
-  role     UserRole   @default(CUSTOMER)
-  status   UserStatus @default(ACTIVE)
-
+  id                String             @id @default(uuid())
+  name              String
+  email             String             @unique
+  password          String
+  role              UserRole           @default(CUSTOMER)
+  status            UserStatus         @default(ACTIVE)
+  profilePhoto      String?
   technicianProfile TechnicianProfile?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  reviews Review[]
 
   @@map("users")
 }

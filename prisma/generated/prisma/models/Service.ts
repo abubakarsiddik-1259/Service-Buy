@@ -28,6 +28,7 @@ export type ServiceMinAggregateOutputType = {
   id: string | null
   title: string | null
   description: string | null
+  isActive: boolean | null
   categoryId: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -37,6 +38,7 @@ export type ServiceMaxAggregateOutputType = {
   id: string | null
   title: string | null
   description: string | null
+  isActive: boolean | null
   categoryId: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -46,6 +48,7 @@ export type ServiceCountAggregateOutputType = {
   id: number
   title: number
   description: number
+  isActive: number
   categoryId: number
   createdAt: number
   updatedAt: number
@@ -57,6 +60,7 @@ export type ServiceMinAggregateInputType = {
   id?: true
   title?: true
   description?: true
+  isActive?: true
   categoryId?: true
   createdAt?: true
   updatedAt?: true
@@ -66,6 +70,7 @@ export type ServiceMaxAggregateInputType = {
   id?: true
   title?: true
   description?: true
+  isActive?: true
   categoryId?: true
   createdAt?: true
   updatedAt?: true
@@ -75,6 +80,7 @@ export type ServiceCountAggregateInputType = {
   id?: true
   title?: true
   description?: true
+  isActive?: true
   categoryId?: true
   createdAt?: true
   updatedAt?: true
@@ -157,6 +163,7 @@ export type ServiceGroupByOutputType = {
   id: string
   title: string
   description: string | null
+  isActive: boolean
   categoryId: string
   createdAt: Date
   updatedAt: Date
@@ -187,20 +194,24 @@ export type ServiceWhereInput = {
   id?: Prisma.StringFilter<"Service"> | string
   title?: Prisma.StringFilter<"Service"> | string
   description?: Prisma.StringNullableFilter<"Service"> | string | null
+  isActive?: Prisma.BoolFilter<"Service"> | boolean
   categoryId?: Prisma.StringFilter<"Service"> | string
   createdAt?: Prisma.DateTimeFilter<"Service"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Service"> | Date | string
   category?: Prisma.XOR<Prisma.CategoryScalarRelationFilter, Prisma.CategoryWhereInput>
+  technicians?: Prisma.TechnicianProfileListRelationFilter
 }
 
 export type ServiceOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   title?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
+  isActive?: Prisma.SortOrder
   categoryId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   category?: Prisma.CategoryOrderByWithRelationInput
+  technicians?: Prisma.TechnicianProfileOrderByRelationAggregateInput
 }
 
 export type ServiceWhereUniqueInput = Prisma.AtLeast<{
@@ -210,16 +221,19 @@ export type ServiceWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.ServiceWhereInput | Prisma.ServiceWhereInput[]
   title?: Prisma.StringFilter<"Service"> | string
   description?: Prisma.StringNullableFilter<"Service"> | string | null
+  isActive?: Prisma.BoolFilter<"Service"> | boolean
   categoryId?: Prisma.StringFilter<"Service"> | string
   createdAt?: Prisma.DateTimeFilter<"Service"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Service"> | Date | string
   category?: Prisma.XOR<Prisma.CategoryScalarRelationFilter, Prisma.CategoryWhereInput>
+  technicians?: Prisma.TechnicianProfileListRelationFilter
 }, "id">
 
 export type ServiceOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   title?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
+  isActive?: Prisma.SortOrder
   categoryId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -235,6 +249,7 @@ export type ServiceScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"Service"> | string
   title?: Prisma.StringWithAggregatesFilter<"Service"> | string
   description?: Prisma.StringNullableWithAggregatesFilter<"Service"> | string | null
+  isActive?: Prisma.BoolWithAggregatesFilter<"Service"> | boolean
   categoryId?: Prisma.StringWithAggregatesFilter<"Service"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Service"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Service"> | Date | string
@@ -244,42 +259,51 @@ export type ServiceCreateInput = {
   id?: string
   title: string
   description?: string | null
+  isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   category: Prisma.CategoryCreateNestedOneWithoutServicesInput
+  technicians?: Prisma.TechnicianProfileCreateNestedManyWithoutServicesInput
 }
 
 export type ServiceUncheckedCreateInput = {
   id?: string
   title: string
   description?: string | null
+  isActive?: boolean
   categoryId: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  technicians?: Prisma.TechnicianProfileUncheckedCreateNestedManyWithoutServicesInput
 }
 
 export type ServiceUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   category?: Prisma.CategoryUpdateOneRequiredWithoutServicesNestedInput
+  technicians?: Prisma.TechnicianProfileUpdateManyWithoutServicesNestedInput
 }
 
 export type ServiceUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  technicians?: Prisma.TechnicianProfileUncheckedUpdateManyWithoutServicesNestedInput
 }
 
 export type ServiceCreateManyInput = {
   id?: string
   title: string
   description?: string | null
+  isActive?: boolean
   categoryId: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -289,6 +313,7 @@ export type ServiceUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -297,6 +322,7 @@ export type ServiceUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -316,6 +342,7 @@ export type ServiceCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   title?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  isActive?: Prisma.SortOrder
   categoryId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -325,6 +352,7 @@ export type ServiceMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   title?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  isActive?: Prisma.SortOrder
   categoryId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -334,6 +362,7 @@ export type ServiceMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   title?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  isActive?: Prisma.SortOrder
   categoryId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -381,20 +410,62 @@ export type ServiceUncheckedUpdateManyWithoutCategoryNestedInput = {
   deleteMany?: Prisma.ServiceScalarWhereInput | Prisma.ServiceScalarWhereInput[]
 }
 
+export type ServiceCreateNestedManyWithoutTechniciansInput = {
+  create?: Prisma.XOR<Prisma.ServiceCreateWithoutTechniciansInput, Prisma.ServiceUncheckedCreateWithoutTechniciansInput> | Prisma.ServiceCreateWithoutTechniciansInput[] | Prisma.ServiceUncheckedCreateWithoutTechniciansInput[]
+  connectOrCreate?: Prisma.ServiceCreateOrConnectWithoutTechniciansInput | Prisma.ServiceCreateOrConnectWithoutTechniciansInput[]
+  connect?: Prisma.ServiceWhereUniqueInput | Prisma.ServiceWhereUniqueInput[]
+}
+
+export type ServiceUncheckedCreateNestedManyWithoutTechniciansInput = {
+  create?: Prisma.XOR<Prisma.ServiceCreateWithoutTechniciansInput, Prisma.ServiceUncheckedCreateWithoutTechniciansInput> | Prisma.ServiceCreateWithoutTechniciansInput[] | Prisma.ServiceUncheckedCreateWithoutTechniciansInput[]
+  connectOrCreate?: Prisma.ServiceCreateOrConnectWithoutTechniciansInput | Prisma.ServiceCreateOrConnectWithoutTechniciansInput[]
+  connect?: Prisma.ServiceWhereUniqueInput | Prisma.ServiceWhereUniqueInput[]
+}
+
+export type ServiceUpdateManyWithoutTechniciansNestedInput = {
+  create?: Prisma.XOR<Prisma.ServiceCreateWithoutTechniciansInput, Prisma.ServiceUncheckedCreateWithoutTechniciansInput> | Prisma.ServiceCreateWithoutTechniciansInput[] | Prisma.ServiceUncheckedCreateWithoutTechniciansInput[]
+  connectOrCreate?: Prisma.ServiceCreateOrConnectWithoutTechniciansInput | Prisma.ServiceCreateOrConnectWithoutTechniciansInput[]
+  upsert?: Prisma.ServiceUpsertWithWhereUniqueWithoutTechniciansInput | Prisma.ServiceUpsertWithWhereUniqueWithoutTechniciansInput[]
+  set?: Prisma.ServiceWhereUniqueInput | Prisma.ServiceWhereUniqueInput[]
+  disconnect?: Prisma.ServiceWhereUniqueInput | Prisma.ServiceWhereUniqueInput[]
+  delete?: Prisma.ServiceWhereUniqueInput | Prisma.ServiceWhereUniqueInput[]
+  connect?: Prisma.ServiceWhereUniqueInput | Prisma.ServiceWhereUniqueInput[]
+  update?: Prisma.ServiceUpdateWithWhereUniqueWithoutTechniciansInput | Prisma.ServiceUpdateWithWhereUniqueWithoutTechniciansInput[]
+  updateMany?: Prisma.ServiceUpdateManyWithWhereWithoutTechniciansInput | Prisma.ServiceUpdateManyWithWhereWithoutTechniciansInput[]
+  deleteMany?: Prisma.ServiceScalarWhereInput | Prisma.ServiceScalarWhereInput[]
+}
+
+export type ServiceUncheckedUpdateManyWithoutTechniciansNestedInput = {
+  create?: Prisma.XOR<Prisma.ServiceCreateWithoutTechniciansInput, Prisma.ServiceUncheckedCreateWithoutTechniciansInput> | Prisma.ServiceCreateWithoutTechniciansInput[] | Prisma.ServiceUncheckedCreateWithoutTechniciansInput[]
+  connectOrCreate?: Prisma.ServiceCreateOrConnectWithoutTechniciansInput | Prisma.ServiceCreateOrConnectWithoutTechniciansInput[]
+  upsert?: Prisma.ServiceUpsertWithWhereUniqueWithoutTechniciansInput | Prisma.ServiceUpsertWithWhereUniqueWithoutTechniciansInput[]
+  set?: Prisma.ServiceWhereUniqueInput | Prisma.ServiceWhereUniqueInput[]
+  disconnect?: Prisma.ServiceWhereUniqueInput | Prisma.ServiceWhereUniqueInput[]
+  delete?: Prisma.ServiceWhereUniqueInput | Prisma.ServiceWhereUniqueInput[]
+  connect?: Prisma.ServiceWhereUniqueInput | Prisma.ServiceWhereUniqueInput[]
+  update?: Prisma.ServiceUpdateWithWhereUniqueWithoutTechniciansInput | Prisma.ServiceUpdateWithWhereUniqueWithoutTechniciansInput[]
+  updateMany?: Prisma.ServiceUpdateManyWithWhereWithoutTechniciansInput | Prisma.ServiceUpdateManyWithWhereWithoutTechniciansInput[]
+  deleteMany?: Prisma.ServiceScalarWhereInput | Prisma.ServiceScalarWhereInput[]
+}
+
 export type ServiceCreateWithoutCategoryInput = {
   id?: string
   title: string
   description?: string | null
+  isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  technicians?: Prisma.TechnicianProfileCreateNestedManyWithoutServicesInput
 }
 
 export type ServiceUncheckedCreateWithoutCategoryInput = {
   id?: string
   title: string
   description?: string | null
+  isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  technicians?: Prisma.TechnicianProfileUncheckedCreateNestedManyWithoutServicesInput
 }
 
 export type ServiceCreateOrConnectWithoutCategoryInput = {
@@ -430,15 +501,58 @@ export type ServiceScalarWhereInput = {
   id?: Prisma.StringFilter<"Service"> | string
   title?: Prisma.StringFilter<"Service"> | string
   description?: Prisma.StringNullableFilter<"Service"> | string | null
+  isActive?: Prisma.BoolFilter<"Service"> | boolean
   categoryId?: Prisma.StringFilter<"Service"> | string
   createdAt?: Prisma.DateTimeFilter<"Service"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Service"> | Date | string
+}
+
+export type ServiceCreateWithoutTechniciansInput = {
+  id?: string
+  title: string
+  description?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  category: Prisma.CategoryCreateNestedOneWithoutServicesInput
+}
+
+export type ServiceUncheckedCreateWithoutTechniciansInput = {
+  id?: string
+  title: string
+  description?: string | null
+  isActive?: boolean
+  categoryId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type ServiceCreateOrConnectWithoutTechniciansInput = {
+  where: Prisma.ServiceWhereUniqueInput
+  create: Prisma.XOR<Prisma.ServiceCreateWithoutTechniciansInput, Prisma.ServiceUncheckedCreateWithoutTechniciansInput>
+}
+
+export type ServiceUpsertWithWhereUniqueWithoutTechniciansInput = {
+  where: Prisma.ServiceWhereUniqueInput
+  update: Prisma.XOR<Prisma.ServiceUpdateWithoutTechniciansInput, Prisma.ServiceUncheckedUpdateWithoutTechniciansInput>
+  create: Prisma.XOR<Prisma.ServiceCreateWithoutTechniciansInput, Prisma.ServiceUncheckedCreateWithoutTechniciansInput>
+}
+
+export type ServiceUpdateWithWhereUniqueWithoutTechniciansInput = {
+  where: Prisma.ServiceWhereUniqueInput
+  data: Prisma.XOR<Prisma.ServiceUpdateWithoutTechniciansInput, Prisma.ServiceUncheckedUpdateWithoutTechniciansInput>
+}
+
+export type ServiceUpdateManyWithWhereWithoutTechniciansInput = {
+  where: Prisma.ServiceScalarWhereInput
+  data: Prisma.XOR<Prisma.ServiceUpdateManyMutationInput, Prisma.ServiceUncheckedUpdateManyWithoutTechniciansInput>
 }
 
 export type ServiceCreateManyCategoryInput = {
   id?: string
   title: string
   description?: string | null
+  isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -447,42 +561,110 @@ export type ServiceUpdateWithoutCategoryInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  technicians?: Prisma.TechnicianProfileUpdateManyWithoutServicesNestedInput
 }
 
 export type ServiceUncheckedUpdateWithoutCategoryInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  technicians?: Prisma.TechnicianProfileUncheckedUpdateManyWithoutServicesNestedInput
 }
 
 export type ServiceUncheckedUpdateManyWithoutCategoryInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
+export type ServiceUpdateWithoutTechniciansInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  category?: Prisma.CategoryUpdateOneRequiredWithoutServicesNestedInput
+}
+
+export type ServiceUncheckedUpdateWithoutTechniciansInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  categoryId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type ServiceUncheckedUpdateManyWithoutTechniciansInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  categoryId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+
+/**
+ * Count Type ServiceCountOutputType
+ */
+
+export type ServiceCountOutputType = {
+  technicians: number
+}
+
+export type ServiceCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  technicians?: boolean | ServiceCountOutputTypeCountTechniciansArgs
+}
+
+/**
+ * ServiceCountOutputType without action
+ */
+export type ServiceCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ServiceCountOutputType
+   */
+  select?: Prisma.ServiceCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * ServiceCountOutputType without action
+ */
+export type ServiceCountOutputTypeCountTechniciansArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TechnicianProfileWhereInput
+}
 
 
 export type ServiceSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   title?: boolean
   description?: boolean
+  isActive?: boolean
   categoryId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   category?: boolean | Prisma.CategoryDefaultArgs<ExtArgs>
+  technicians?: boolean | Prisma.Service$techniciansArgs<ExtArgs>
+  _count?: boolean | Prisma.ServiceCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["service"]>
 
 export type ServiceSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   title?: boolean
   description?: boolean
+  isActive?: boolean
   categoryId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -493,6 +675,7 @@ export type ServiceSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   id?: boolean
   title?: boolean
   description?: boolean
+  isActive?: boolean
   categoryId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -503,14 +686,17 @@ export type ServiceSelectScalar = {
   id?: boolean
   title?: boolean
   description?: boolean
+  isActive?: boolean
   categoryId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ServiceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "description" | "categoryId" | "createdAt" | "updatedAt", ExtArgs["result"]["service"]>
+export type ServiceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "description" | "isActive" | "categoryId" | "createdAt" | "updatedAt", ExtArgs["result"]["service"]>
 export type ServiceInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   category?: boolean | Prisma.CategoryDefaultArgs<ExtArgs>
+  technicians?: boolean | Prisma.Service$techniciansArgs<ExtArgs>
+  _count?: boolean | Prisma.ServiceCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ServiceIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   category?: boolean | Prisma.CategoryDefaultArgs<ExtArgs>
@@ -523,11 +709,13 @@ export type $ServicePayload<ExtArgs extends runtime.Types.Extensions.InternalArg
   name: "Service"
   objects: {
     category: Prisma.$CategoryPayload<ExtArgs>
+    technicians: Prisma.$TechnicianProfilePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     title: string
     description: string | null
+    isActive: boolean
     categoryId: string
     createdAt: Date
     updatedAt: Date
@@ -926,6 +1114,7 @@ readonly fields: ServiceFieldRefs;
 export interface Prisma__ServiceClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   category<T extends Prisma.CategoryDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CategoryDefaultArgs<ExtArgs>>): Prisma.Prisma__CategoryClient<runtime.Types.Result.GetResult<Prisma.$CategoryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  technicians<T extends Prisma.Service$techniciansArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Service$techniciansArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TechnicianProfilePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -958,6 +1147,7 @@ export interface ServiceFieldRefs {
   readonly id: Prisma.FieldRef<"Service", 'String'>
   readonly title: Prisma.FieldRef<"Service", 'String'>
   readonly description: Prisma.FieldRef<"Service", 'String'>
+  readonly isActive: Prisma.FieldRef<"Service", 'Boolean'>
   readonly categoryId: Prisma.FieldRef<"Service", 'String'>
   readonly createdAt: Prisma.FieldRef<"Service", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Service", 'DateTime'>
@@ -1359,6 +1549,30 @@ export type ServiceDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
    * Limit how many Services to delete.
    */
   limit?: number
+}
+
+/**
+ * Service.technicians
+ */
+export type Service$techniciansArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TechnicianProfile
+   */
+  select?: Prisma.TechnicianProfileSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TechnicianProfile
+   */
+  omit?: Prisma.TechnicianProfileOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TechnicianProfileInclude<ExtArgs> | null
+  where?: Prisma.TechnicianProfileWhereInput
+  orderBy?: Prisma.TechnicianProfileOrderByWithRelationInput | Prisma.TechnicianProfileOrderByWithRelationInput[]
+  cursor?: Prisma.TechnicianProfileWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TechnicianProfileScalarFieldEnum | Prisma.TechnicianProfileScalarFieldEnum[]
 }
 
 /**
