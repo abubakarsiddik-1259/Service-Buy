@@ -8,7 +8,7 @@
  *
  * 🟢 You can import this file directly.
  */
-export type * from './models/Profile'
+export type * from './models/Availability'
 export type * from './models/TechnicianProfile'
 export type * from './models/User'
 export type * from './commonInputTypes'

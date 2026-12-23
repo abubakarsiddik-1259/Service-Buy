@@ -8,3 +8,13 @@ export interface IUpdateProfile {
   hourlyRate?: number;
   isAvailable?: boolean;
 }
+
+
+
+
+
+export interface IAvailability {
+  date: string;
+  startTime: string;
+  endTime: string;
+}

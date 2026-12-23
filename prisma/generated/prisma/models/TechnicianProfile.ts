@@ -257,6 +257,7 @@ export type TechnicianProfileWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"TechnicianProfile"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"TechnicianProfile"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  availability?: Prisma.AvailabilityListRelationFilter
 }
 
 export type TechnicianProfileOrderByWithRelationInput = {
@@ -271,6 +272,7 @@ export type TechnicianProfileOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
+  availability?: Prisma.AvailabilityOrderByRelationAggregateInput
 }
 
 export type TechnicianProfileWhereUniqueInput = Prisma.AtLeast<{
@@ -288,6 +290,7 @@ export type TechnicianProfileWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"TechnicianProfile"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"TechnicianProfile"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  availability?: Prisma.AvailabilityListRelationFilter
 }, "id" | "userId">
 
 export type TechnicianProfileOrderByWithAggregationInput = {
@@ -335,6 +338,7 @@ export type TechnicianProfileCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutTechnicianProfileInput
+  availability?: Prisma.AvailabilityCreateNestedManyWithoutTechnicianInput
 }
 
 export type TechnicianProfileUncheckedCreateInput = {
@@ -348,6 +352,7 @@ export type TechnicianProfileUncheckedCreateInput = {
   isAvailable?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  availability?: Prisma.AvailabilityUncheckedCreateNestedManyWithoutTechnicianInput
 }
 
 export type TechnicianProfileUpdateInput = {
@@ -361,6 +366,7 @@ export type TechnicianProfileUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutTechnicianProfileNestedInput
+  availability?: Prisma.AvailabilityUpdateManyWithoutTechnicianNestedInput
 }
 
 export type TechnicianProfileUncheckedUpdateInput = {
@@ -374,6 +380,7 @@ export type TechnicianProfileUncheckedUpdateInput = {
   isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  availability?: Prisma.AvailabilityUncheckedUpdateManyWithoutTechnicianNestedInput
 }
 
 export type TechnicianProfileCreateManyInput = {
@@ -412,6 +419,11 @@ export type TechnicianProfileUncheckedUpdateManyInput = {
   isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type TechnicianProfileScalarRelationFilter = {
+  is?: Prisma.TechnicianProfileWhereInput
+  isNot?: Prisma.TechnicianProfileWhereInput
 }
 
 export type StringNullableListFilter<$PrismaModel = never> = {
@@ -474,6 +486,20 @@ export type TechnicianProfileNullableScalarRelationFilter = {
   isNot?: Prisma.TechnicianProfileWhereInput | null
 }
 
+export type TechnicianProfileCreateNestedOneWithoutAvailabilityInput = {
+  create?: Prisma.XOR<Prisma.TechnicianProfileCreateWithoutAvailabilityInput, Prisma.TechnicianProfileUncheckedCreateWithoutAvailabilityInput>
+  connectOrCreate?: Prisma.TechnicianProfileCreateOrConnectWithoutAvailabilityInput
+  connect?: Prisma.TechnicianProfileWhereUniqueInput
+}
+
+export type TechnicianProfileUpdateOneRequiredWithoutAvailabilityNestedInput = {
+  create?: Prisma.XOR<Prisma.TechnicianProfileCreateWithoutAvailabilityInput, Prisma.TechnicianProfileUncheckedCreateWithoutAvailabilityInput>
+  connectOrCreate?: Prisma.TechnicianProfileCreateOrConnectWithoutAvailabilityInput
+  upsert?: Prisma.TechnicianProfileUpsertWithoutAvailabilityInput
+  connect?: Prisma.TechnicianProfileWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TechnicianProfileUpdateToOneWithWhereWithoutAvailabilityInput, Prisma.TechnicianProfileUpdateWithoutAvailabilityInput>, Prisma.TechnicianProfileUncheckedUpdateWithoutAvailabilityInput>
+}
+
 export type TechnicianProfileCreateskillsInput = {
   set: string[]
 }
@@ -484,6 +510,10 @@ export type IntFieldUpdateOperationsInput = {
   decrement?: number
   multiply?: number
   divide?: number
+}
+
+export type NullableStringFieldUpdateOperationsInput = {
+  set?: string | null
 }
 
 export type TechnicianProfileUpdateskillsInput = {
@@ -497,10 +527,6 @@ export type FloatFieldUpdateOperationsInput = {
   decrement?: number
   multiply?: number
   divide?: number
-}
-
-export type BoolFieldUpdateOperationsInput = {
-  set?: boolean
 }
 
 export type TechnicianProfileCreateNestedOneWithoutUserInput = {
@@ -535,6 +561,74 @@ export type TechnicianProfileUncheckedUpdateOneWithoutUserNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.TechnicianProfileUpdateToOneWithWhereWithoutUserInput, Prisma.TechnicianProfileUpdateWithoutUserInput>, Prisma.TechnicianProfileUncheckedUpdateWithoutUserInput>
 }
 
+export type TechnicianProfileCreateWithoutAvailabilityInput = {
+  id?: string
+  experience?: number
+  description?: string | null
+  profilePhoto?: string | null
+  skills?: Prisma.TechnicianProfileCreateskillsInput | string[]
+  hourlyRate?: number
+  isAvailable?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutTechnicianProfileInput
+}
+
+export type TechnicianProfileUncheckedCreateWithoutAvailabilityInput = {
+  id?: string
+  userId: string
+  experience?: number
+  description?: string | null
+  profilePhoto?: string | null
+  skills?: Prisma.TechnicianProfileCreateskillsInput | string[]
+  hourlyRate?: number
+  isAvailable?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type TechnicianProfileCreateOrConnectWithoutAvailabilityInput = {
+  where: Prisma.TechnicianProfileWhereUniqueInput
+  create: Prisma.XOR<Prisma.TechnicianProfileCreateWithoutAvailabilityInput, Prisma.TechnicianProfileUncheckedCreateWithoutAvailabilityInput>
+}
+
+export type TechnicianProfileUpsertWithoutAvailabilityInput = {
+  update: Prisma.XOR<Prisma.TechnicianProfileUpdateWithoutAvailabilityInput, Prisma.TechnicianProfileUncheckedUpdateWithoutAvailabilityInput>
+  create: Prisma.XOR<Prisma.TechnicianProfileCreateWithoutAvailabilityInput, Prisma.TechnicianProfileUncheckedCreateWithoutAvailabilityInput>
+  where?: Prisma.TechnicianProfileWhereInput
+}
+
+export type TechnicianProfileUpdateToOneWithWhereWithoutAvailabilityInput = {
+  where?: Prisma.TechnicianProfileWhereInput
+  data: Prisma.XOR<Prisma.TechnicianProfileUpdateWithoutAvailabilityInput, Prisma.TechnicianProfileUncheckedUpdateWithoutAvailabilityInput>
+}
+
+export type TechnicianProfileUpdateWithoutAvailabilityInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  experience?: Prisma.IntFieldUpdateOperationsInput | number
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profilePhoto?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  skills?: Prisma.TechnicianProfileUpdateskillsInput | string[]
+  hourlyRate?: Prisma.FloatFieldUpdateOperationsInput | number
+  isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutTechnicianProfileNestedInput
+}
+
+export type TechnicianProfileUncheckedUpdateWithoutAvailabilityInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  experience?: Prisma.IntFieldUpdateOperationsInput | number
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profilePhoto?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  skills?: Prisma.TechnicianProfileUpdateskillsInput | string[]
+  hourlyRate?: Prisma.FloatFieldUpdateOperationsInput | number
+  isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
 export type TechnicianProfileCreateWithoutUserInput = {
   id?: string
   experience?: number
@@ -545,6 +639,7 @@ export type TechnicianProfileCreateWithoutUserInput = {
   isAvailable?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  availability?: Prisma.AvailabilityCreateNestedManyWithoutTechnicianInput
 }
 
 export type TechnicianProfileUncheckedCreateWithoutUserInput = {
@@ -557,6 +652,7 @@ export type TechnicianProfileUncheckedCreateWithoutUserInput = {
   isAvailable?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  availability?: Prisma.AvailabilityUncheckedCreateNestedManyWithoutTechnicianInput
 }
 
 export type TechnicianProfileCreateOrConnectWithoutUserInput = {
@@ -585,6 +681,7 @@ export type TechnicianProfileUpdateWithoutUserInput = {
   isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  availability?: Prisma.AvailabilityUpdateManyWithoutTechnicianNestedInput
 }
 
 export type TechnicianProfileUncheckedUpdateWithoutUserInput = {
@@ -597,8 +694,38 @@ export type TechnicianProfileUncheckedUpdateWithoutUserInput = {
   isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  availability?: Prisma.AvailabilityUncheckedUpdateManyWithoutTechnicianNestedInput
 }
 
+
+/**
+ * Count Type TechnicianProfileCountOutputType
+ */
+
+export type TechnicianProfileCountOutputType = {
+  availability: number
+}
+
+export type TechnicianProfileCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  availability?: boolean | TechnicianProfileCountOutputTypeCountAvailabilityArgs
+}
+
+/**
+ * TechnicianProfileCountOutputType without action
+ */
+export type TechnicianProfileCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TechnicianProfileCountOutputType
+   */
+  select?: Prisma.TechnicianProfileCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * TechnicianProfileCountOutputType without action
+ */
+export type TechnicianProfileCountOutputTypeCountAvailabilityArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AvailabilityWhereInput
+}
 
 
 export type TechnicianProfileSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -613,6 +740,8 @@ export type TechnicianProfileSelect<ExtArgs extends runtime.Types.Extensions.Int
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  availability?: boolean | Prisma.TechnicianProfile$availabilityArgs<ExtArgs>
+  _count?: boolean | Prisma.TechnicianProfileCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["technicianProfile"]>
 
 export type TechnicianProfileSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -659,6 +788,8 @@ export type TechnicianProfileSelectScalar = {
 export type TechnicianProfileOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "experience" | "description" | "profilePhoto" | "skills" | "hourlyRate" | "isAvailable" | "createdAt" | "updatedAt", ExtArgs["result"]["technicianProfile"]>
 export type TechnicianProfileInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  availability?: boolean | Prisma.TechnicianProfile$availabilityArgs<ExtArgs>
+  _count?: boolean | Prisma.TechnicianProfileCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type TechnicianProfileIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -671,6 +802,7 @@ export type $TechnicianProfilePayload<ExtArgs extends runtime.Types.Extensions.I
   name: "TechnicianProfile"
   objects: {
     user: Prisma.$UserPayload<ExtArgs>
+    availability: Prisma.$AvailabilityPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1078,6 +1210,7 @@ readonly fields: TechnicianProfileFieldRefs;
 export interface Prisma__TechnicianProfileClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  availability<T extends Prisma.TechnicianProfile$availabilityArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TechnicianProfile$availabilityArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AvailabilityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1515,6 +1648,30 @@ export type TechnicianProfileDeleteManyArgs<ExtArgs extends runtime.Types.Extens
    * Limit how many TechnicianProfiles to delete.
    */
   limit?: number
+}
+
+/**
+ * TechnicianProfile.availability
+ */
+export type TechnicianProfile$availabilityArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Availability
+   */
+  select?: Prisma.AvailabilitySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Availability
+   */
+  omit?: Prisma.AvailabilityOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AvailabilityInclude<ExtArgs> | null
+  where?: Prisma.AvailabilityWhereInput
+  orderBy?: Prisma.AvailabilityOrderByWithRelationInput | Prisma.AvailabilityOrderByWithRelationInput[]
+  cursor?: Prisma.AvailabilityWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AvailabilityScalarFieldEnum | Prisma.AvailabilityScalarFieldEnum[]
 }
 
 /**

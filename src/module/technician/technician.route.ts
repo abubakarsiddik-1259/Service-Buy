@@ -11,4 +11,10 @@ route.post(
   technicianControllers.updateTechnicianProfile,
 );
 
+route.put(
+  "/availability",
+  auth(UserRole.TECHNICIAN),
+  technicianControllers.updateAvailability,
+);
+
 export const technicianRoutes = route;

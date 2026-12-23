@@ -24,6 +24,22 @@ const updateTechnicianProfile = catchAsync(
   },
 );
 
+const updateAvailability = async (req: Request, res: Response) => {
+  if (!req.user) {
+    throw new Error("Unauthorized");
+  }
+  const result = await technicianService.updateAvailabilityIntoDB(
+    req.user.id,
+    req.body,
+  );
+
+  res.status(201).json({
+    success: true,
+    message: "Availability updated successfully",
+    data: result,
+  });
+};
 export const technicianControllers = {
   updateTechnicianProfile,
+  updateAvailability,
 };
