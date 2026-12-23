@@ -4,6 +4,7 @@ import cors from "cors";
 import config from "./config";
 import { UserRoutes } from "./module/user/user.route";
 import { authRotes } from "./auth/auth.route";
+import { technicianRoutes } from "./module/technician/technician.route";
 
 const app: Application = express();
 
@@ -20,4 +21,6 @@ app.use(cookieParser());
 
 app.use("/api/auth", UserRoutes);
 app.use("/api/auth", authRotes)
+app.use("/api/auth", authRotes)
+app.use("/api/technician", technicianRoutes)
 export default app;

@@ -1,0 +1,14 @@
+import { Router } from "express";
+import { auth } from "../../middleware/auth";
+import { UserRole } from "../../../prisma/generated/prisma/enums";
+import { technicianControllers } from "./technician.controller";
+
+const route = Router();
+
+route.post(
+  "/profile",
+  auth(UserRole.TECHNICIAN),
+  technicianControllers.updateTechnicianProfile,
+);
+
+export const technicianRoutes = route;
