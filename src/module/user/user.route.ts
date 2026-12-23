@@ -1,8 +1,15 @@
 import { Router } from "express";
 import { userControllers } from "./user.controller";
+import { UserRole } from "../../../prisma/generated/prisma/enums";
+import { auth } from "../../middleware/auth";
 
-const router = Router();
+const route = Router();
 
-router.post("/register", userControllers.registerUser);
+route.post("/register", userControllers.registerUser);
 
-export const UserRoutes = router;
+route.get(
+  "/me",
+  auth(UserRole.CUSTOMER, UserRole.TECHNICIAN),
+  userControllers.getMyProfile,
+);
+export const UserRoutes = route;

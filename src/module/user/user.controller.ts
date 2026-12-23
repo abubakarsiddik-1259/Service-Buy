@@ -20,6 +20,22 @@ const registerUser = catchAsync(
   },
 );
 
+const getMyProfile = catchAsync(
+  async (req: Request, res: Response, next: NextFunction) => {
+    const profile = await userServices.getMyProfileIntoDB(
+      req.user?.id as string,
+    );
+
+    sendRsponse(res, {
+      success: true,
+      statusCode: httpsStatus.OK,
+      message: "My profile retrieved successfully",
+      data: { profile },
+    });
+  },
+);
+
 export const userControllers = {
   registerUser,
+  getMyProfile,
 };
