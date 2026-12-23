@@ -7,11 +7,9 @@ export interface IUpdateProfile {
   skills?: string[];
   hourlyRate?: number;
   isAvailable?: boolean;
+  phone: string;
+  location: string;
 }
-
-
-
-
 
 export interface IAvailability {
   date: string;

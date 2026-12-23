@@ -1,13 +1,14 @@
 model TechnicianProfile {
-  id           String   @id @default(uuid())
-  userId       String   @unique
-  experience   Int      @default(0)
+  id           String         @id @default(uuid())
+  userId       String         @unique
+  experience   Int            @default(0)
   description  String?
   profilePhoto String?
   skills       String[]
-  hourlyRate   Float    @default(0)
-  isAvailable  Boolean  @default(false)
-
+  hourlyRate   Float          @default(0)
+  isAvailable  Boolean        @default(false)
+  phone        String?
+  location     String?
   user         User           @relation(fields: [userId], references: [id], onDelete: Cascade)
   availability Availability[]
   createdAt    DateTime       @default(now())

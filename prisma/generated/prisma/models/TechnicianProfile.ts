@@ -44,6 +44,8 @@ export type TechnicianProfileMinAggregateOutputType = {
   profilePhoto: string | null
   hourlyRate: number | null
   isAvailable: boolean | null
+  phone: string | null
+  location: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -56,6 +58,8 @@ export type TechnicianProfileMaxAggregateOutputType = {
   profilePhoto: string | null
   hourlyRate: number | null
   isAvailable: boolean | null
+  phone: string | null
+  location: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -69,6 +73,8 @@ export type TechnicianProfileCountAggregateOutputType = {
   skills: number
   hourlyRate: number
   isAvailable: number
+  phone: number
+  location: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -93,6 +99,8 @@ export type TechnicianProfileMinAggregateInputType = {
   profilePhoto?: true
   hourlyRate?: true
   isAvailable?: true
+  phone?: true
+  location?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -105,6 +113,8 @@ export type TechnicianProfileMaxAggregateInputType = {
   profilePhoto?: true
   hourlyRate?: true
   isAvailable?: true
+  phone?: true
+  location?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -118,6 +128,8 @@ export type TechnicianProfileCountAggregateInputType = {
   skills?: true
   hourlyRate?: true
   isAvailable?: true
+  phone?: true
+  location?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -218,6 +230,8 @@ export type TechnicianProfileGroupByOutputType = {
   skills: string[]
   hourlyRate: number
   isAvailable: boolean
+  phone: string | null
+  location: string | null
   createdAt: Date
   updatedAt: Date
   _count: TechnicianProfileCountAggregateOutputType | null
@@ -254,6 +268,8 @@ export type TechnicianProfileWhereInput = {
   skills?: Prisma.StringNullableListFilter<"TechnicianProfile">
   hourlyRate?: Prisma.FloatFilter<"TechnicianProfile"> | number
   isAvailable?: Prisma.BoolFilter<"TechnicianProfile"> | boolean
+  phone?: Prisma.StringNullableFilter<"TechnicianProfile"> | string | null
+  location?: Prisma.StringNullableFilter<"TechnicianProfile"> | string | null
   createdAt?: Prisma.DateTimeFilter<"TechnicianProfile"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"TechnicianProfile"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -269,6 +285,8 @@ export type TechnicianProfileOrderByWithRelationInput = {
   skills?: Prisma.SortOrder
   hourlyRate?: Prisma.SortOrder
   isAvailable?: Prisma.SortOrder
+  phone?: Prisma.SortOrderInput | Prisma.SortOrder
+  location?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
@@ -287,6 +305,8 @@ export type TechnicianProfileWhereUniqueInput = Prisma.AtLeast<{
   skills?: Prisma.StringNullableListFilter<"TechnicianProfile">
   hourlyRate?: Prisma.FloatFilter<"TechnicianProfile"> | number
   isAvailable?: Prisma.BoolFilter<"TechnicianProfile"> | boolean
+  phone?: Prisma.StringNullableFilter<"TechnicianProfile"> | string | null
+  location?: Prisma.StringNullableFilter<"TechnicianProfile"> | string | null
   createdAt?: Prisma.DateTimeFilter<"TechnicianProfile"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"TechnicianProfile"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -302,6 +322,8 @@ export type TechnicianProfileOrderByWithAggregationInput = {
   skills?: Prisma.SortOrder
   hourlyRate?: Prisma.SortOrder
   isAvailable?: Prisma.SortOrder
+  phone?: Prisma.SortOrderInput | Prisma.SortOrder
+  location?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.TechnicianProfileCountOrderByAggregateInput
@@ -323,6 +345,8 @@ export type TechnicianProfileScalarWhereWithAggregatesInput = {
   skills?: Prisma.StringNullableListFilter<"TechnicianProfile">
   hourlyRate?: Prisma.FloatWithAggregatesFilter<"TechnicianProfile"> | number
   isAvailable?: Prisma.BoolWithAggregatesFilter<"TechnicianProfile"> | boolean
+  phone?: Prisma.StringNullableWithAggregatesFilter<"TechnicianProfile"> | string | null
+  location?: Prisma.StringNullableWithAggregatesFilter<"TechnicianProfile"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"TechnicianProfile"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"TechnicianProfile"> | Date | string
 }
@@ -335,6 +359,8 @@ export type TechnicianProfileCreateInput = {
   skills?: Prisma.TechnicianProfileCreateskillsInput | string[]
   hourlyRate?: number
   isAvailable?: boolean
+  phone?: string | null
+  location?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutTechnicianProfileInput
@@ -350,6 +376,8 @@ export type TechnicianProfileUncheckedCreateInput = {
   skills?: Prisma.TechnicianProfileCreateskillsInput | string[]
   hourlyRate?: number
   isAvailable?: boolean
+  phone?: string | null
+  location?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   availability?: Prisma.AvailabilityUncheckedCreateNestedManyWithoutTechnicianInput
@@ -363,6 +391,8 @@ export type TechnicianProfileUpdateInput = {
   skills?: Prisma.TechnicianProfileUpdateskillsInput | string[]
   hourlyRate?: Prisma.FloatFieldUpdateOperationsInput | number
   isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutTechnicianProfileNestedInput
@@ -378,6 +408,8 @@ export type TechnicianProfileUncheckedUpdateInput = {
   skills?: Prisma.TechnicianProfileUpdateskillsInput | string[]
   hourlyRate?: Prisma.FloatFieldUpdateOperationsInput | number
   isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   availability?: Prisma.AvailabilityUncheckedUpdateManyWithoutTechnicianNestedInput
@@ -392,6 +424,8 @@ export type TechnicianProfileCreateManyInput = {
   skills?: Prisma.TechnicianProfileCreateskillsInput | string[]
   hourlyRate?: number
   isAvailable?: boolean
+  phone?: string | null
+  location?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -404,6 +438,8 @@ export type TechnicianProfileUpdateManyMutationInput = {
   skills?: Prisma.TechnicianProfileUpdateskillsInput | string[]
   hourlyRate?: Prisma.FloatFieldUpdateOperationsInput | number
   isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -417,6 +453,8 @@ export type TechnicianProfileUncheckedUpdateManyInput = {
   skills?: Prisma.TechnicianProfileUpdateskillsInput | string[]
   hourlyRate?: Prisma.FloatFieldUpdateOperationsInput | number
   isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -443,6 +481,8 @@ export type TechnicianProfileCountOrderByAggregateInput = {
   skills?: Prisma.SortOrder
   hourlyRate?: Prisma.SortOrder
   isAvailable?: Prisma.SortOrder
+  phone?: Prisma.SortOrder
+  location?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -460,6 +500,8 @@ export type TechnicianProfileMaxOrderByAggregateInput = {
   profilePhoto?: Prisma.SortOrder
   hourlyRate?: Prisma.SortOrder
   isAvailable?: Prisma.SortOrder
+  phone?: Prisma.SortOrder
+  location?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -472,6 +514,8 @@ export type TechnicianProfileMinOrderByAggregateInput = {
   profilePhoto?: Prisma.SortOrder
   hourlyRate?: Prisma.SortOrder
   isAvailable?: Prisma.SortOrder
+  phone?: Prisma.SortOrder
+  location?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -510,10 +554,6 @@ export type IntFieldUpdateOperationsInput = {
   decrement?: number
   multiply?: number
   divide?: number
-}
-
-export type NullableStringFieldUpdateOperationsInput = {
-  set?: string | null
 }
 
 export type TechnicianProfileUpdateskillsInput = {
@@ -569,6 +609,8 @@ export type TechnicianProfileCreateWithoutAvailabilityInput = {
   skills?: Prisma.TechnicianProfileCreateskillsInput | string[]
   hourlyRate?: number
   isAvailable?: boolean
+  phone?: string | null
+  location?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutTechnicianProfileInput
@@ -583,6 +625,8 @@ export type TechnicianProfileUncheckedCreateWithoutAvailabilityInput = {
   skills?: Prisma.TechnicianProfileCreateskillsInput | string[]
   hourlyRate?: number
   isAvailable?: boolean
+  phone?: string | null
+  location?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -611,6 +655,8 @@ export type TechnicianProfileUpdateWithoutAvailabilityInput = {
   skills?: Prisma.TechnicianProfileUpdateskillsInput | string[]
   hourlyRate?: Prisma.FloatFieldUpdateOperationsInput | number
   isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutTechnicianProfileNestedInput
@@ -625,6 +671,8 @@ export type TechnicianProfileUncheckedUpdateWithoutAvailabilityInput = {
   skills?: Prisma.TechnicianProfileUpdateskillsInput | string[]
   hourlyRate?: Prisma.FloatFieldUpdateOperationsInput | number
   isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -637,6 +685,8 @@ export type TechnicianProfileCreateWithoutUserInput = {
   skills?: Prisma.TechnicianProfileCreateskillsInput | string[]
   hourlyRate?: number
   isAvailable?: boolean
+  phone?: string | null
+  location?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   availability?: Prisma.AvailabilityCreateNestedManyWithoutTechnicianInput
@@ -650,6 +700,8 @@ export type TechnicianProfileUncheckedCreateWithoutUserInput = {
   skills?: Prisma.TechnicianProfileCreateskillsInput | string[]
   hourlyRate?: number
   isAvailable?: boolean
+  phone?: string | null
+  location?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   availability?: Prisma.AvailabilityUncheckedCreateNestedManyWithoutTechnicianInput
@@ -679,6 +731,8 @@ export type TechnicianProfileUpdateWithoutUserInput = {
   skills?: Prisma.TechnicianProfileUpdateskillsInput | string[]
   hourlyRate?: Prisma.FloatFieldUpdateOperationsInput | number
   isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   availability?: Prisma.AvailabilityUpdateManyWithoutTechnicianNestedInput
@@ -692,6 +746,8 @@ export type TechnicianProfileUncheckedUpdateWithoutUserInput = {
   skills?: Prisma.TechnicianProfileUpdateskillsInput | string[]
   hourlyRate?: Prisma.FloatFieldUpdateOperationsInput | number
   isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   availability?: Prisma.AvailabilityUncheckedUpdateManyWithoutTechnicianNestedInput
@@ -737,6 +793,8 @@ export type TechnicianProfileSelect<ExtArgs extends runtime.Types.Extensions.Int
   skills?: boolean
   hourlyRate?: boolean
   isAvailable?: boolean
+  phone?: boolean
+  location?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -753,6 +811,8 @@ export type TechnicianProfileSelectCreateManyAndReturn<ExtArgs extends runtime.T
   skills?: boolean
   hourlyRate?: boolean
   isAvailable?: boolean
+  phone?: boolean
+  location?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -767,6 +827,8 @@ export type TechnicianProfileSelectUpdateManyAndReturn<ExtArgs extends runtime.T
   skills?: boolean
   hourlyRate?: boolean
   isAvailable?: boolean
+  phone?: boolean
+  location?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -781,11 +843,13 @@ export type TechnicianProfileSelectScalar = {
   skills?: boolean
   hourlyRate?: boolean
   isAvailable?: boolean
+  phone?: boolean
+  location?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type TechnicianProfileOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "experience" | "description" | "profilePhoto" | "skills" | "hourlyRate" | "isAvailable" | "createdAt" | "updatedAt", ExtArgs["result"]["technicianProfile"]>
+export type TechnicianProfileOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "experience" | "description" | "profilePhoto" | "skills" | "hourlyRate" | "isAvailable" | "phone" | "location" | "createdAt" | "updatedAt", ExtArgs["result"]["technicianProfile"]>
 export type TechnicianProfileInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   availability?: boolean | Prisma.TechnicianProfile$availabilityArgs<ExtArgs>
@@ -813,6 +877,8 @@ export type $TechnicianProfilePayload<ExtArgs extends runtime.Types.Extensions.I
     skills: string[]
     hourlyRate: number
     isAvailable: boolean
+    phone: string | null
+    location: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["technicianProfile"]>
@@ -1248,6 +1314,8 @@ export interface TechnicianProfileFieldRefs {
   readonly skills: Prisma.FieldRef<"TechnicianProfile", 'String[]'>
   readonly hourlyRate: Prisma.FieldRef<"TechnicianProfile", 'Float'>
   readonly isAvailable: Prisma.FieldRef<"TechnicianProfile", 'Boolean'>
+  readonly phone: Prisma.FieldRef<"TechnicianProfile", 'String'>
+  readonly location: Prisma.FieldRef<"TechnicianProfile", 'String'>
   readonly createdAt: Prisma.FieldRef<"TechnicianProfile", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"TechnicianProfile", 'DateTime'>
 }

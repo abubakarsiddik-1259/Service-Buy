@@ -24,7 +24,7 @@ const updateTechnicianProfile = catchAsync(
   },
 );
 
-const updateAvailability = async (req: Request, res: Response) => {
+const updateAvailability = catchAsync(async (req: Request, res: Response) => {
   if (!req.user) {
     throw new Error("Unauthorized");
   }
@@ -33,12 +33,13 @@ const updateAvailability = async (req: Request, res: Response) => {
     req.body,
   );
 
-  res.status(201).json({
+  sendRsponse(res, {
     success: true,
+    statusCode: httpsStatus.OK,
     message: "Availability updated successfully",
-    data: result,
+    data: { result },
   });
-};
+});
 export const technicianControllers = {
   updateTechnicianProfile,
   updateAvailability,

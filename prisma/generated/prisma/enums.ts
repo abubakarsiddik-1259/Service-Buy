@@ -11,7 +11,8 @@
 
 export const UserRole = {
   CUSTOMER: 'CUSTOMER',
-  TECHNICIAN: 'TECHNICIAN'
+  TECHNICIAN: 'TECHNICIAN',
+  ADMIN: 'ADMIN'
 } as const
 
 export type UserRole = (typeof UserRole)[keyof typeof UserRole]
@@ -23,3 +24,11 @@ export const UserStatus = {
 } as const
 
 export type UserStatus = (typeof UserStatus)[keyof typeof UserStatus]
+
+
+export const IsBooked = {
+  TRUE: 'TRUE',
+  FALSE: 'FALSE'
+} as const
+
+export type IsBooked = (typeof IsBooked)[keyof typeof IsBooked]
