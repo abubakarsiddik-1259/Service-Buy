@@ -18,34 +18,41 @@ const getAllCategories = catchAsync(
   },
 );
 
-const getSingleTechnician = async (
-  req: Request,
-  res: Response,
-  next: NextFunction,
-) => {
-  try {
+const getSingleTechnician = catchAsync(
+  async (req: Request, res: Response, next: NextFunction) => {
     const result = await publicCategoryService.getSingleTechnicianFromDB({
       id: req.params.id as string,
     });
 
     if (!result) {
-      return res.status(404).json({
-        success: false,
-        message: "Technician not found",
-      });
+      throw new Error("Technician not found");
     }
-
-    res.status(200).json({
+    sendRsponse(res, {
       success: true,
+      statusCode: httpsStatus.OK,
       message: "Technician profile retrieved successfully",
-      data: result,
+      data: { result },
     });
-  } catch (error) {
-    next(error);
-  }
-};
+  },
+);
+
+const getAllTechnicians = catchAsync(
+  async (req: Request, res: Response, next: NextFunction) => {
+    const result = await publicCategoryService.getAllTechniciansFromDB(
+      req.query,
+    );
+
+    sendRsponse(res, {
+      success: true,
+      statusCode: httpsStatus.OK,
+      message: "Technicians retrieved successfully",
+      data: { result },
+    });
+  },
+);
 
 export const publicCategoryController = {
   getAllCategories,
   getSingleTechnician,
+  getAllTechnicians,
 };
