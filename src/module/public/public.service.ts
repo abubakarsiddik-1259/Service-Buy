@@ -1,6 +1,6 @@
 import { Prisma } from "../../../prisma/generated/prisma/client";
 import { prisma } from "../../lib";
-import { ITechnicianParams, ITechnicianQuery } from "./public.interface";
+import { IServiceQuery, ITechnicianParams, ITechnicianQuery } from "./public.interface";
 
 const getAllCategoriesFromDB = async () => {
   const result = await prisma.category.findMany({
@@ -186,8 +186,111 @@ const getAllTechniciansFromDB = async (query: ITechnicianQuery) => {
   return technicians;
 };
 
+
+
+const getAllServicesFromDB = async (query: IServiceQuery) => {
+
+    const limit = query.limit ? Number(query.limit) : 10;
+
+    const page = query.page ? Number(query.page) : 1;
+
+    const skip = (page - 1) * limit;
+
+    const sortBy = query.sortBy ? query.sortBy : "createdAt";
+
+    const sortOrder = query.sortOrder ? query.sortOrder : "desc";
+
+    const andCondition: Prisma.ServiceWhereInput[] = [];
+
+    // Search by Service Title
+    if (query.searchTerm) {
+        andCondition.push({
+            title: {
+                contains: query.searchTerm,
+                mode: "insensitive"
+            }
+        });
+    }
+
+    // Category Filter
+    if (query.categoryId) {
+        andCondition.push({
+            categoryId: query.categoryId
+        });
+    }
+
+    // Location Filter
+    if (query.location) {
+        andCondition.push({
+            technicians: {
+                some: {
+                    location: {
+                        contains: query.location,
+                        mode: "insensitive"
+                    }
+                }
+            }
+        });
+    }
+
+    // Only Active Services
+    andCondition.push({
+        isActive: true
+    });
+
+    const services = await prisma.service.findMany({
+
+        where: {
+            AND: andCondition
+        },
+
+        take: limit,
+        skip: skip,
+
+        orderBy: {
+            [sortBy]: sortOrder
+        },
+
+        include: {
+            category: true,
+
+            technicians: {
+                where: {
+                    isAvailable: true
+                },
+
+                include: {
+                    user: {
+                        select: {
+                            id: true,
+                            name: true,
+                            email: true,
+                            profilePhoto: true
+                        }
+                    },
+
+                    reviews: true
+                }
+            }
+        }
+    });
+
+    return services;
+};
+
+
+
+
+
+
+
+
+
+
+
 export const publicCategoryService = {
   getAllCategoriesFromDB,
   getSingleTechnicianFromDB,
   getAllTechniciansFromDB,
+  getAllServicesFromDB
 };

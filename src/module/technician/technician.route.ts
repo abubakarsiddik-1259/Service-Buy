@@ -16,5 +16,15 @@ route.put(
   auth(UserRole.TECHNICIAN),
   technicianControllers.updateAvailability,
 );
+route.post(
+  "/my-service",
+  auth(UserRole.TECHNICIAN),
+  technicianControllers.createService,
+);
+route.get(
+  "/categories",
+  auth(UserRole.TECHNICIAN),
+  technicianControllers.getAllCategories,
+);
 
 export const technicianRoutes = route;

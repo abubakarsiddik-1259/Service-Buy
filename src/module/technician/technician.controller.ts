@@ -38,7 +38,42 @@ const updateAvailability = catchAsync(async (req: Request, res: Response) => {
     data: { result },
   });
 });
+
+const createService = catchAsync(
+  async (req: Request, res: Response, next: NextFunction) => {
+    if (!req.user) {
+      throw new Error("User not authenticated");
+    }
+    const userId = req.user.id;
+
+    const result = await technicianService.createServiceIntoDB(
+      userId,
+      req.body,
+    );
+
+    sendRsponse(res, {
+      success: true,
+      statusCode: httpsStatus.CREATED,
+      message: "Service created successfully",
+      data: { result },
+    });
+  },
+);
+
+const getAllCategories = catchAsync(async (req: Request, res: Response) => {
+  const result = await technicianService.getAllCategoriesFromDB();
+
+  sendRsponse(res, {
+    success: true,
+    statusCode: httpsStatus.OK,
+    message: "Categories retrieved successfully",
+    data: { result },
+  });
+});
+
 export const technicianControllers = {
   updateTechnicianProfile,
   updateAvailability,
+  createService,
+  getAllCategories,
 };

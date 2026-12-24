@@ -16,3 +16,8 @@ export interface IAvailability {
   startTime: string;
   endTime: string;
 }
+export interface ICreateService {
+    title: string;
+    description?: string;
+    categoryId: string;
+}

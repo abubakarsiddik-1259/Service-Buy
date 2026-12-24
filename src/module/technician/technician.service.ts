@@ -1,5 +1,9 @@
 import { prisma } from "../../lib";
-import { IAvailability, IUpdateProfile } from "./technician.interface";
+import {
+  IAvailability,
+  ICreateService,
+  IUpdateProfile,
+} from "./technician.interface";
 
 const updateTechnicianProfileInDB = async (
   userId: string,
@@ -70,7 +74,80 @@ const updateAvailabilityIntoDB = async (
   return result;
 };
 
+const createServiceIntoDB = async (userId: string, payload: ICreateService) => {
+  const technician = await prisma.technicianProfile.findUnique({
+    where: {
+      userId: userId,
+    },
+  });
+
+  if (!technician) {
+    throw new Error("Technician profile not found");
+  }
+
+  const category = await prisma.category.findUnique({
+    where: {
+      id: payload.categoryId,
+    },
+  });
+
+  if (!category) {
+    throw new Error("Category not found. Invalid categoryId");
+  }
+
+  const result = await prisma.service.create({
+    data: {
+      title: payload.title,
+      description: payload.description,
+
+      category: {
+        connect: {
+          id: category.id,
+        },
+      },
+
+      technicians: {
+        connect: {
+          id: technician.id,
+        },
+      },
+    },
+
+    include: {
+      category: true,
+      technicians: {
+        include: {
+          user: {
+            select: {
+              id: true,
+              name: true,
+              email: true,
+            },
+          },
+        },
+      },
+    },
+  });
+
+  return result;
+};
+
+const getAllCategoriesFromDB = async () => {
+  const result = await prisma.category.findMany({
+    where: {
+      isActive: true,
+    },
+    orderBy: {
+      createdAt: "desc",
+    },
+  });
+
+  return result;
+};
+
 export const technicianService = {
   updateTechnicianProfileInDB,
   updateAvailabilityIntoDB,
+  createServiceIntoDB,
+  getAllCategoriesFromDB,
 };

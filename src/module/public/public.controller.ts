@@ -50,9 +50,31 @@ const getAllTechnicians = catchAsync(
     });
   },
 );
+const getAllServices = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+) => {
+    try {
+
+        const result = await publicCategoryService.getAllServicesFromDB(
+            req.query
+        );
+
+        res.status(200).json({
+            success: true,
+            message: "Services retrieved successfully",
+            data: result
+        });
+
+    } catch (error) {
+        next(error);
+    }
+};
 
 export const publicCategoryController = {
   getAllCategories,
   getSingleTechnician,
   getAllTechnicians,
+  getAllServices
 };
