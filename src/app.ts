@@ -9,6 +9,7 @@ import { categoryRoutes } from "./module/admin/admin.route";
 import { publicRoutes } from "./module/public/public.route";
 import { BookingRoutes } from "./module/booking/booking.route";
 import { paymentRoutes } from "./module/payment/payment.route";
+import { reviewRoutes } from "./module/review/review.route";
 
 const app: Application = express();
 
@@ -33,4 +34,5 @@ app.use("/api/admin", categoryRoutes);
 app.use("/api", publicRoutes);
 app.use("/api/bookings", BookingRoutes);
 app.use("/api/payments", paymentRoutes);
+app.use("/api/reviews", reviewRoutes);
 export default app;

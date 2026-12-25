@@ -1,14 +1,16 @@
 model Review {
-  id           String @id @default(uuid())
-  customerId   String
-  technicianId String
+    id           String  @id @default(uuid())
+    customerId   String
+    technicianId String
+    bookingId    String  @unique
+    rating       Int
+    comment      String?
 
-  rating  Int
-  comment String?
+    customer   User              @relation(fields: [customerId], references: [id])
+    technician TechnicianProfile @relation(fields: [technicianId], references: [id])
 
-  customer   User              @relation(fields: [customerId], references: [id])
-  technician TechnicianProfile @relation(fields: [technicianId], references: [id])
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
 
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+    @@map("reviews")
 }

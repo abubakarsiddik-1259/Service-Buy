@@ -71,46 +71,37 @@ const getAllCategories = catchAsync(async (req: Request, res: Response) => {
   });
 });
 
-
-
 const updateBookingStatus = async (
   req: Request,
   res: Response,
-  next: NextFunction
+  next: NextFunction,
 ) => {
-  try {
-    if (!req.user) {
-      throw new Error("User not authenticated");
-    }
-
-    const userId = req.user.id;
-    const bookingId = req.params.id;
-if (!bookingId || Array.isArray(bookingId)) {
-  throw new Error("Invalid Booking ID");
-}
-    const result = await technicianService.updateBookingStatusIntoDB(
-      userId,
-      bookingId,
-      req.body
-    );
-
-    res.status(200).json({
-      success: true,
-      message: "Booking status updated successfully",
-      data: result,
-    });
-  } catch (error) {
-    next(error);
+  if (!req.user) {
+    throw new Error("User not authenticated");
   }
+
+  const userId = req.user.id;
+  const bookingId = req.params.id;
+  if (!bookingId || Array.isArray(bookingId)) {
+    throw new Error("Invalid Booking ID");
+  }
+  const result = await technicianService.updateBookingStatusIntoDB(
+    userId,
+    bookingId,
+    req.body,
+  );
+  sendRsponse(res, {
+    success: true,
+    statusCode: httpsStatus.OK,
+    message: "Booking status updated successfully",
+    data: { result },
+  });
 };
-
-
-
 
 export const technicianControllers = {
   updateTechnicianProfile,
   updateAvailability,
   createService,
   getAllCategories,
-   updateBookingStatus,
+  updateBookingStatus,
 };
