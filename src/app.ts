@@ -10,6 +10,8 @@ import { publicRoutes } from "./module/public/public.route";
 import { BookingRoutes } from "./module/booking/booking.route";
 import { paymentRoutes } from "./module/payment/payment.route";
 import { reviewRoutes } from "./module/review/review.route";
+import { notFound } from "./middleware/notFound";
+import { globalErrorHandler } from "./middleware/globalErrorHandler";
 
 const app: Application = express();
 
@@ -35,4 +37,14 @@ app.use("/api", publicRoutes);
 app.use("/api/bookings", BookingRoutes);
 app.use("/api/payments", paymentRoutes);
 app.use("/api/reviews", reviewRoutes);
+
+
+
+
+
+
+app.use(notFound)
+app.use(globalErrorHandler)
+
+
 export default app;
