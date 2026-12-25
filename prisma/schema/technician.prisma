@@ -14,6 +14,8 @@ model TechnicianProfile {
   createdAt    DateTime       @default(now())
   updatedAt    DateTime       @updatedAt
   services     Service[]
- reviews Review[]
+  reviews      Review[]
+  bookings     Booking[]      @relation("TechnicianBookings")
+
   @@map("technician_profiles")
 }

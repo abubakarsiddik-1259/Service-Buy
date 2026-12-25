@@ -20,18 +20,18 @@ const getAllCategories = catchAsync(
 
 const getSingleTechnician = catchAsync(
   async (req: Request, res: Response, next: NextFunction) => {
-    const result = await publicCategoryService.getSingleTechnicianFromDB({
+    const technician = await publicCategoryService.getSingleTechnicianFromDB({
       id: req.params.id as string,
     });
 
-    if (!result) {
+    if (!technician ) {
       throw new Error("Technician not found");
     }
     sendRsponse(res, {
       success: true,
       statusCode: httpsStatus.OK,
       message: "Technician profile retrieved successfully",
-      data: { result },
+      data: { technician },
     });
   },
 );

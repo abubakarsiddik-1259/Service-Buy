@@ -26,5 +26,9 @@ route.get(
   auth(UserRole.TECHNICIAN),
   technicianControllers.getAllCategories,
 );
-
+route.patch(
+    "/bookings/:id",
+    auth(UserRole.CUSTOMER,UserRole.TECHNICIAN),
+    technicianControllers.updateBookingStatus
+);
 export const technicianRoutes = route;

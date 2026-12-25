@@ -8,10 +8,10 @@ model User {
   profilePhoto      String?
   technicianProfile TechnicianProfile?
 
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  reviews Review[]
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+  customerBookings Booking[] @relation("CustomerBookings")
+  reviews          Review[]
 
   @@map("users")
 }

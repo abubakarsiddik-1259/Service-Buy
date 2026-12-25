@@ -2,6 +2,7 @@ import { prisma } from "../../lib";
 import {
   IAvailability,
   ICreateService,
+  IUpdateBookingStatus,
   IUpdateProfile,
 } from "./technician.interface";
 
@@ -99,6 +100,7 @@ const createServiceIntoDB = async (userId: string, payload: ICreateService) => {
     data: {
       title: payload.title,
       description: payload.description,
+      price: payload.price,
 
       category: {
         connect: {
@@ -145,9 +147,48 @@ const getAllCategoriesFromDB = async () => {
   return result;
 };
 
+const updateBookingStatusIntoDB = async (
+  userId: string,
+  bookingId: string,
+  status: IUpdateBookingStatus,
+) => {
+  const technician = await prisma.technicianProfile.findUnique({
+    where: { userId },
+  });
+
+  if (!technician) {
+    throw new Error("Technician not found");
+  }
+
+  const booking = await prisma.booking.findUnique({
+    where: { id: bookingId },
+  });
+
+  if (!booking) {
+    throw new Error("Booking not found");
+  }
+
+  if (booking.technicianId !== technician.id) {
+    throw new Error("You cannot update this booking");
+  }
+
+  const result = await prisma.booking.update({
+    where: {
+      id: bookingId,
+    },
+
+    data: {
+      status: status.status,
+    },
+  });
+
+  return result;
+};
+
 export const technicianService = {
   updateTechnicianProfileInDB,
   updateAvailabilityIntoDB,
   createServiceIntoDB,
   getAllCategoriesFromDB,
+  updateBookingStatusIntoDB,
 };

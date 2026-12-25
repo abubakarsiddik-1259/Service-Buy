@@ -1,6 +1,10 @@
 import { Prisma } from "../../../prisma/generated/prisma/client";
 import { prisma } from "../../lib";
-import { IServiceQuery, ITechnicianParams, ITechnicianQuery } from "./public.interface";
+import {
+  IServiceQuery,
+  ITechnicianParams,
+  ITechnicianQuery,
+} from "./public.interface";
 
 const getAllCategoriesFromDB = async () => {
   const result = await prisma.category.findMany({
@@ -15,23 +19,22 @@ const getAllCategoriesFromDB = async () => {
   return result;
 };
 
-const getSingleTechnicianFromDB = async (params: ITechnicianParams) => {
+const getSingleTechnicianFromDB = async (
+  params: ITechnicianParams
+) => {
   const result = await prisma.technicianProfile.findUnique({
     where: {
       id: params.id,
     },
-
     include: {
       user: {
         select: {
           id: true,
           name: true,
           email: true,
-
           profilePhoto: true,
         },
       },
-
       services: {
         where: {
           isActive: true,
@@ -40,11 +43,12 @@ const getSingleTechnicianFromDB = async (params: ITechnicianParams) => {
           category: true,
         },
       },
-
-      reviews: {
-        orderBy: {
-          createdAt: "desc",
+      availability: {
+        where: {
+          isBooked: false,
         },
+      },
+      reviews: {
         include: {
           customer: {
             select: {
@@ -57,6 +61,10 @@ const getSingleTechnicianFromDB = async (params: ITechnicianParams) => {
       },
     },
   });
+
+  if (!result) {
+    throw new Error("Technician not found!");
+  }
 
   return result;
 };
@@ -74,7 +82,6 @@ const getAllTechniciansFromDB = async (query: ITechnicianQuery) => {
 
   const andCondition: Prisma.TechnicianProfileWhereInput[] = [];
 
-  
   if (query.searchTerm) {
     andCondition.push({
       OR: [
@@ -104,7 +111,6 @@ const getAllTechniciansFromDB = async (query: ITechnicianQuery) => {
     });
   }
 
-
   if (query.location) {
     andCondition.push({
       location: {
@@ -114,7 +120,6 @@ const getAllTechniciansFromDB = async (query: ITechnicianQuery) => {
     });
   }
 
-  
   if (query.minRate) {
     andCondition.push({
       hourlyRate: {
@@ -123,7 +128,6 @@ const getAllTechniciansFromDB = async (query: ITechnicianQuery) => {
     });
   }
 
- 
   if (query.maxRate) {
     andCondition.push({
       hourlyRate: {
@@ -132,7 +136,6 @@ const getAllTechniciansFromDB = async (query: ITechnicianQuery) => {
     });
   }
 
-  
   if (query.experience) {
     andCondition.push({
       experience: {
@@ -141,7 +144,6 @@ const getAllTechniciansFromDB = async (query: ITechnicianQuery) => {
     });
   }
 
-  
   if (query.skills) {
     andCondition.push({
       skills: {
@@ -150,7 +152,6 @@ const getAllTechniciansFromDB = async (query: ITechnicianQuery) => {
     });
   }
 
- 
   andCondition.push({
     isAvailable: true,
   });
@@ -186,111 +187,98 @@ const getAllTechniciansFromDB = async (query: ITechnicianQuery) => {
   return technicians;
 };
 
-
-
 const getAllServicesFromDB = async (query: IServiceQuery) => {
+  const limit = query.limit ? Number(query.limit) : 10;
 
-    const limit = query.limit ? Number(query.limit) : 10;
+  const page = query.page ? Number(query.page) : 1;
 
-    const page = query.page ? Number(query.page) : 1;
+  const skip = (page - 1) * limit;
 
-    const skip = (page - 1) * limit;
+  const sortBy = query.sortBy ? query.sortBy : "createdAt";
 
-    const sortBy = query.sortBy ? query.sortBy : "createdAt";
+  const sortOrder = query.sortOrder ? query.sortOrder : "desc";
 
-    const sortOrder = query.sortOrder ? query.sortOrder : "desc";
+  const andCondition: Prisma.ServiceWhereInput[] = [];
 
-    const andCondition: Prisma.ServiceWhereInput[] = [];
-
-    // Search by Service Title
-    if (query.searchTerm) {
-        andCondition.push({
-            title: {
-                contains: query.searchTerm,
-                mode: "insensitive"
-            }
-        });
-    }
-
-    // Category Filter
-    if (query.categoryId) {
-        andCondition.push({
-            categoryId: query.categoryId
-        });
-    }
-
-    // Location Filter
-    if (query.location) {
-        andCondition.push({
-            technicians: {
-                some: {
-                    location: {
-                        contains: query.location,
-                        mode: "insensitive"
-                    }
-                }
-            }
-        });
-    }
-
-    // Only Active Services
+  // Search by Service Title
+  if (query.searchTerm) {
     andCondition.push({
-        isActive: true
+      title: {
+        contains: query.searchTerm,
+        mode: "insensitive",
+      },
     });
+  }
 
-    const services = await prisma.service.findMany({
+  // Category Filter
+  if (query.categoryId) {
+    andCondition.push({
+      categoryId: query.categoryId,
+    });
+  }
 
-        where: {
-            AND: andCondition
+  // Location Filter
+  if (query.location) {
+    andCondition.push({
+      technicians: {
+        some: {
+          location: {
+            contains: query.location,
+            mode: "insensitive",
+          },
         },
+      },
+    });
+  }
 
-        take: limit,
-        skip: skip,
+  // Only Active Services
+  andCondition.push({
+    isActive: true,
+  });
 
-        orderBy: {
-            [sortBy]: sortOrder
+  const services = await prisma.service.findMany({
+    where: {
+      AND: andCondition,
+    },
+
+    take: limit,
+    skip: skip,
+
+    orderBy: {
+      [sortBy]: sortOrder,
+    },
+
+    include: {
+      category: true,
+
+      technicians: {
+        where: {
+          isAvailable: true,
         },
 
         include: {
-            category: true,
+          user: {
+            select: {
+              id: true,
+              name: true,
+              email: true,
+              profilePhoto: true,
+            },
+          },
 
-            technicians: {
-                where: {
-                    isAvailable: true
-                },
+          reviews: true,
+        },
+      },
+    },
+  });
 
-                include: {
-                    user: {
-                        select: {
-                            id: true,
-                            name: true,
-                            email: true,
-                            profilePhoto: true
-                        }
-                    },
-
-                    reviews: true
-                }
-            }
-        }
-    });
-
-    return services;
+  return services;
 };
-
-
-
-
-
-
-
-
-
-
 
 export const publicCategoryService = {
   getAllCategoriesFromDB,
   getSingleTechnicianFromDB,
   getAllTechniciansFromDB,
-  getAllServicesFromDB
+  getAllServicesFromDB,
+  
 };

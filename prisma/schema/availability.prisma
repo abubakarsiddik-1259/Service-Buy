@@ -1,16 +1,16 @@
 model Availability {
-    id           String   @id @default(uuid())
-    technicianId String
-    date         DateTime
-    startTime    String
-    endTime      String
-    isBooked     Boolean  @default(false)
+  id           String            @id @default(uuid())
+  technicianId String
+  date         DateTime
+  startTime    String
+  endTime      String
+  isBooked     Boolean           @default(false)
+  booking      Booking?
+  technician   TechnicianProfile @relation(fields: [technicianId], references: [id], onDelete: Cascade)
 
-    technician TechnicianProfile @relation(fields: [technicianId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
-    createdAt DateTime @default(now())
-    updatedAt DateTime @updatedAt
-
-    @@index([technicianId, date])
-    @@map("availabilities")
+  @@index([technicianId, date])
+  @@map("availabilities")
 }

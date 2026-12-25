@@ -206,6 +206,7 @@ export type AvailabilityWhereInput = {
   isBooked?: Prisma.BoolFilter<"Availability"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Availability"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Availability"> | Date | string
+  booking?: Prisma.XOR<Prisma.BookingNullableScalarRelationFilter, Prisma.BookingWhereInput> | null
   technician?: Prisma.XOR<Prisma.TechnicianProfileScalarRelationFilter, Prisma.TechnicianProfileWhereInput>
 }
 
@@ -218,6 +219,7 @@ export type AvailabilityOrderByWithRelationInput = {
   isBooked?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  booking?: Prisma.BookingOrderByWithRelationInput
   technician?: Prisma.TechnicianProfileOrderByWithRelationInput
 }
 
@@ -233,6 +235,7 @@ export type AvailabilityWhereUniqueInput = Prisma.AtLeast<{
   isBooked?: Prisma.BoolFilter<"Availability"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Availability"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Availability"> | Date | string
+  booking?: Prisma.XOR<Prisma.BookingNullableScalarRelationFilter, Prisma.BookingWhereInput> | null
   technician?: Prisma.XOR<Prisma.TechnicianProfileScalarRelationFilter, Prisma.TechnicianProfileWhereInput>
 }, "id">
 
@@ -272,6 +275,7 @@ export type AvailabilityCreateInput = {
   isBooked?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  booking?: Prisma.BookingCreateNestedOneWithoutAvailabilityInput
   technician: Prisma.TechnicianProfileCreateNestedOneWithoutAvailabilityInput
 }
 
@@ -284,6 +288,7 @@ export type AvailabilityUncheckedCreateInput = {
   isBooked?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  booking?: Prisma.BookingUncheckedCreateNestedOneWithoutAvailabilityInput
 }
 
 export type AvailabilityUpdateInput = {
@@ -294,6 +299,7 @@ export type AvailabilityUpdateInput = {
   isBooked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  booking?: Prisma.BookingUpdateOneWithoutAvailabilityNestedInput
   technician?: Prisma.TechnicianProfileUpdateOneRequiredWithoutAvailabilityNestedInput
 }
 
@@ -306,6 +312,7 @@ export type AvailabilityUncheckedUpdateInput = {
   isBooked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  booking?: Prisma.BookingUncheckedUpdateOneWithoutAvailabilityNestedInput
 }
 
 export type AvailabilityCreateManyInput = {
@@ -373,6 +380,11 @@ export type AvailabilityMinOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
 }
 
+export type AvailabilityScalarRelationFilter = {
+  is?: Prisma.AvailabilityWhereInput
+  isNot?: Prisma.AvailabilityWhereInput
+}
+
 export type AvailabilityListRelationFilter = {
   every?: Prisma.AvailabilityWhereInput
   some?: Prisma.AvailabilityWhereInput
@@ -393,6 +405,20 @@ export type DateTimeFieldUpdateOperationsInput = {
 
 export type BoolFieldUpdateOperationsInput = {
   set?: boolean
+}
+
+export type AvailabilityCreateNestedOneWithoutBookingInput = {
+  create?: Prisma.XOR<Prisma.AvailabilityCreateWithoutBookingInput, Prisma.AvailabilityUncheckedCreateWithoutBookingInput>
+  connectOrCreate?: Prisma.AvailabilityCreateOrConnectWithoutBookingInput
+  connect?: Prisma.AvailabilityWhereUniqueInput
+}
+
+export type AvailabilityUpdateOneRequiredWithoutBookingNestedInput = {
+  create?: Prisma.XOR<Prisma.AvailabilityCreateWithoutBookingInput, Prisma.AvailabilityUncheckedCreateWithoutBookingInput>
+  connectOrCreate?: Prisma.AvailabilityCreateOrConnectWithoutBookingInput
+  upsert?: Prisma.AvailabilityUpsertWithoutBookingInput
+  connect?: Prisma.AvailabilityWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AvailabilityUpdateToOneWithWhereWithoutBookingInput, Prisma.AvailabilityUpdateWithoutBookingInput>, Prisma.AvailabilityUncheckedUpdateWithoutBookingInput>
 }
 
 export type AvailabilityCreateNestedManyWithoutTechnicianInput = {
@@ -437,6 +463,66 @@ export type AvailabilityUncheckedUpdateManyWithoutTechnicianNestedInput = {
   deleteMany?: Prisma.AvailabilityScalarWhereInput | Prisma.AvailabilityScalarWhereInput[]
 }
 
+export type AvailabilityCreateWithoutBookingInput = {
+  id?: string
+  date: Date | string
+  startTime: string
+  endTime: string
+  isBooked?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  technician: Prisma.TechnicianProfileCreateNestedOneWithoutAvailabilityInput
+}
+
+export type AvailabilityUncheckedCreateWithoutBookingInput = {
+  id?: string
+  technicianId: string
+  date: Date | string
+  startTime: string
+  endTime: string
+  isBooked?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type AvailabilityCreateOrConnectWithoutBookingInput = {
+  where: Prisma.AvailabilityWhereUniqueInput
+  create: Prisma.XOR<Prisma.AvailabilityCreateWithoutBookingInput, Prisma.AvailabilityUncheckedCreateWithoutBookingInput>
+}
+
+export type AvailabilityUpsertWithoutBookingInput = {
+  update: Prisma.XOR<Prisma.AvailabilityUpdateWithoutBookingInput, Prisma.AvailabilityUncheckedUpdateWithoutBookingInput>
+  create: Prisma.XOR<Prisma.AvailabilityCreateWithoutBookingInput, Prisma.AvailabilityUncheckedCreateWithoutBookingInput>
+  where?: Prisma.AvailabilityWhereInput
+}
+
+export type AvailabilityUpdateToOneWithWhereWithoutBookingInput = {
+  where?: Prisma.AvailabilityWhereInput
+  data: Prisma.XOR<Prisma.AvailabilityUpdateWithoutBookingInput, Prisma.AvailabilityUncheckedUpdateWithoutBookingInput>
+}
+
+export type AvailabilityUpdateWithoutBookingInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  startTime?: Prisma.StringFieldUpdateOperationsInput | string
+  endTime?: Prisma.StringFieldUpdateOperationsInput | string
+  isBooked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  technician?: Prisma.TechnicianProfileUpdateOneRequiredWithoutAvailabilityNestedInput
+}
+
+export type AvailabilityUncheckedUpdateWithoutBookingInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  technicianId?: Prisma.StringFieldUpdateOperationsInput | string
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  startTime?: Prisma.StringFieldUpdateOperationsInput | string
+  endTime?: Prisma.StringFieldUpdateOperationsInput | string
+  isBooked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
 export type AvailabilityCreateWithoutTechnicianInput = {
   id?: string
   date: Date | string
@@ -445,6 +531,7 @@ export type AvailabilityCreateWithoutTechnicianInput = {
   isBooked?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  booking?: Prisma.BookingCreateNestedOneWithoutAvailabilityInput
 }
 
 export type AvailabilityUncheckedCreateWithoutTechnicianInput = {
@@ -455,6 +542,7 @@ export type AvailabilityUncheckedCreateWithoutTechnicianInput = {
   isBooked?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  booking?: Prisma.BookingUncheckedCreateNestedOneWithoutAvailabilityInput
 }
 
 export type AvailabilityCreateOrConnectWithoutTechnicianInput = {
@@ -515,6 +603,7 @@ export type AvailabilityUpdateWithoutTechnicianInput = {
   isBooked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  booking?: Prisma.BookingUpdateOneWithoutAvailabilityNestedInput
 }
 
 export type AvailabilityUncheckedUpdateWithoutTechnicianInput = {
@@ -525,6 +614,7 @@ export type AvailabilityUncheckedUpdateWithoutTechnicianInput = {
   isBooked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  booking?: Prisma.BookingUncheckedUpdateOneWithoutAvailabilityNestedInput
 }
 
 export type AvailabilityUncheckedUpdateManyWithoutTechnicianInput = {
@@ -548,6 +638,7 @@ export type AvailabilitySelect<ExtArgs extends runtime.Types.Extensions.Internal
   isBooked?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  booking?: boolean | Prisma.Availability$bookingArgs<ExtArgs>
   technician?: boolean | Prisma.TechnicianProfileDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["availability"]>
 
@@ -588,6 +679,7 @@ export type AvailabilitySelectScalar = {
 
 export type AvailabilityOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "technicianId" | "date" | "startTime" | "endTime" | "isBooked" | "createdAt" | "updatedAt", ExtArgs["result"]["availability"]>
 export type AvailabilityInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  booking?: boolean | Prisma.Availability$bookingArgs<ExtArgs>
   technician?: boolean | Prisma.TechnicianProfileDefaultArgs<ExtArgs>
 }
 export type AvailabilityIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -600,6 +692,7 @@ export type AvailabilityIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types
 export type $AvailabilityPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Availability"
   objects: {
+    booking: Prisma.$BookingPayload<ExtArgs> | null
     technician: Prisma.$TechnicianProfilePayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -1005,6 +1098,7 @@ readonly fields: AvailabilityFieldRefs;
  */
 export interface Prisma__AvailabilityClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  booking<T extends Prisma.Availability$bookingArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Availability$bookingArgs<ExtArgs>>): Prisma.Prisma__BookingClient<runtime.Types.Result.GetResult<Prisma.$BookingPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   technician<T extends Prisma.TechnicianProfileDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TechnicianProfileDefaultArgs<ExtArgs>>): Prisma.Prisma__TechnicianProfileClient<runtime.Types.Result.GetResult<Prisma.$TechnicianProfilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1441,6 +1535,25 @@ export type AvailabilityDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.
    * Limit how many Availabilities to delete.
    */
   limit?: number
+}
+
+/**
+ * Availability.booking
+ */
+export type Availability$bookingArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Booking
+   */
+  select?: Prisma.BookingSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Booking
+   */
+  omit?: Prisma.BookingOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BookingInclude<ExtArgs> | null
+  where?: Prisma.BookingWhereInput
 }
 
 /**

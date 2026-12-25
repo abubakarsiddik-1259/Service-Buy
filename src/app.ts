@@ -7,6 +7,8 @@ import { authRotes } from "./auth/auth.route";
 import { technicianRoutes } from "./module/technician/technician.route";
 import { categoryRoutes } from "./module/admin/admin.route";
 import { publicRoutes } from "./module/public/public.route";
+import { BookingRoutes } from "./module/booking/booking.route";
+import { paymentRoutes } from "./module/payment/payment.route";
 
 const app: Application = express();
 
@@ -16,7 +18,9 @@ app.use(
     credentials: true,
   }),
 );
-
+app.use(express.urlencoded({
+  extended: true,
+}));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
@@ -27,4 +31,6 @@ app.use("/api/technician", technicianRoutes)
 
 app.use("/api/admin", categoryRoutes);
 app.use("/api", publicRoutes);
+app.use("/api/bookings", BookingRoutes);
+app.use("/api/payments", paymentRoutes);
 export default app;

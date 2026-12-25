@@ -1,3 +1,5 @@
+import { BookingStatus } from "../../../prisma/generated/prisma/enums";
+
 export interface IUpdateProfile {
   name?: string;
   email?: string;
@@ -20,4 +22,11 @@ export interface ICreateService {
     title: string;
     description?: string;
     categoryId: string;
+    price: number;
+}
+
+
+
+export interface IUpdateBookingStatus {
+  status: BookingStatus;
 }

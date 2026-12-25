@@ -1,0 +1,17 @@
+
+model Payment {
+  id            String        @id @default(uuid())
+  bookingId     String        @unique
+  amount        Decimal       @db.Decimal(10, 2)
+  transactionId String?       @unique
+  paymentUrl    String?
+  status        PaymentStatus @default(PENDING)
+
+  booking       Booking       @relation(fields: [bookingId], references: [id])
+
+  paidAt        DateTime?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  @@map("payments")
+}
